@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walentynka.exe</title>
+
+<style>
+  body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    margin-top: 40px;
+    font-size: 32px;
+  }
+
+  p {
+    font-size: 18px;
+    opacity: 0.8;
+  }
+
+  .buttons {
+    margin-top: 40px;
+    position: relative;
+    height: 150px;
+  }
+
+  button {
+    padding: 20px;
+    font-size: 22px;
+    margin: 15px auto;
+    border: none;
+    border-radius: 14px;
+    width: 70%;
+    max-width: 300px;
+    cursor: pointer;
+    transition: 0.2s;
+    display: block;
+    position: relative;
+  }
+
+  .yes {
+    background: #ff004c;
+    color: white;
+  }
+
+  .no {
+    background: #444;
+    color: white;
+  }
+
+  #tekst {
+    font-size: 22px;
+    margin-top: 30px;
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 18px;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    to {
+      transform: translateY(-110vh);
+      opacity: 0;
+    }
+  }
+
+  #kot {
+    margin-top: 20px;
+    display: none;
+  }
+
+  #kot img {
+    width: 80%;
+    max-width: 220px;
+    border-radius: 15px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Zostaniesz moją walentynką? ❤️</h1>
+<p>Kliknij mądrze.</p>
+
+<div class="buttons">
+  <button class="yes" id="yesBtn" onclick="tak()">TAK</button>
+  <button class="no" id="noBtn">NIE</button>
+</div>
+
+<p id="tekst"></p>
+
+<div id="kot">
+  <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="happy cat">
+</div>
+
+<script>
+  let klikniecia = 0;
+  let size = 1;
+
+  function tak() {
+    const teksty = [
+      "No i elegancko 😎",
+      "Achievement unlocked: Walentynka",
+      "Dobra decyzja, jestem dumna",
+      "Los zatwierdzony ❤️",
+      "Tak miało być od początku"
+    ];
+
+    const losowy = teksty[Math.floor(Math.random() * teksty.length)];
+    document.getElementById("tekst").innerHTML = losowy;
+
+    klikniecia++;
+    size += 0.25;
+    document.getElementById("yesBtn").style.transform = "scale(" + size + ")";
+
+    if (klikniecia >= 5) {
+      document.getElementById("tekst").innerHTML = "Okej. Finał gry. Szczęśliwy kot 🐱❤️";
+      document.getElementById("kot").style.display = "block";
+    }
+  }
+
+  const noBtn = document.getElementById("noBtn");
+
+  // uciekający przycisk NIE na telefonie
+  noBtn.addEventListener("click", () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 100) + 50;
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
